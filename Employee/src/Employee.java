@@ -14,6 +14,18 @@ class Employee{
         return salary*12;
     }
 
+    public double getSalary() {
+        return salary;
+    }
+
+    public int getEmployeeId() {
+        return employeeId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
     public void displayDetails(){
         System.out.print("Employee:"+name+"\nEmployee ID:"+employeeId+"\n");
     }
