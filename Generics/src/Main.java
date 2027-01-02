@@ -112,4 +112,14 @@ class Main{
 
         Employee checkSalary=employeeById.filter(employee -> employee.getSalary()>70000).orElseThrow(()->new RuntimeException("Not found"));
     }
+
+    public static Employee getEmployeeById(int id,List<Employee>employees){
+        if (id<=0){
+            throw new IllegalArgumentException("Id cant be 0 or less");
+        }
+
+        return employees.stream().filter(employee1 ->
+                employee1.getEmployeeId()==id).findFirst().orElseThrow(()->new EmployeeNotFoundException("Employee not found"));
+
+    }
 }
