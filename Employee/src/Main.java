@@ -1,12 +1,12 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
-ArrayList<Employee> employees=new ArrayList<>();
+List<Employee> employees=new ArrayList<>();
 employees.add(new Employee("Alice",101,60000));
 employees.add(new Employee("Mike",102,70000));
 employees.add(new Employee("John",103,80000));
 
-HashMap<Integer,Double> salaries = new HashMap<>();
+Map<Integer,Double> salaries = new HashMap<>();
 
 employees.forEach(employee -> salaries.put(employee.getEmployeeId(),employee.getAnnualSalary()));
 
