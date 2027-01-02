@@ -100,5 +100,16 @@ class Main{
 
         System.out.println("-----------------");
 
+        Optional<Employee> optionalEmployee = employees.stream().filter(employee -> employee.getEmployeeId()==103).findFirst();
+
+        optionalEmployee.ifPresent(employee -> System.out.println(employee.getName()));
+
+        String name=optionalEmployee.map(Employee::getName).orElseGet(()->"Employee not found");
+        System.out.println(name);
+
+        Optional<Employee> employeeById=employees.stream().filter(employee -> employee.getEmployeeId()==101).findFirst();
+        String nameOfEmployee = employeeById.map(Employee::getName).orElseThrow(()->new RuntimeException("Employee not found"));
+
+        Employee checkSalary=employeeById.filter(employee -> employee.getSalary()>70000).orElseThrow(()->new RuntimeException("Not found"));
     }
 }
